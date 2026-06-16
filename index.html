@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio - Jeferson Martins Franca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ef;
+  --card:#ffffff;
+  --ink:#2c2a27;
+  --soft:#6f6a63;
+  --line:#e7e1d8;
+  --accent:#3a3733;
+  --maxw:1080px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400;line-height:1.15}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(247,244,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{max-width:var(--maxw);margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'DM Serif Display',serif;font-size:1.25rem;cursor:pointer}
+.menu{display:flex;gap:28px}
+.menu a{color:var(--soft);text-decoration:none;font-size:.95rem;font-weight:500;cursor:pointer;transition:color .2s;padding-bottom:2px;border-bottom:2px solid transparent}
+.menu a:hover,.menu a.on{color:var(--ink);border-color:var(--ink)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.burger span{width:24px;height:2px;background:var(--ink)}
+
+main{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.page{display:none;animation:fade .5s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:center;padding:80px 0 70px}
+.hero .kicker{color:var(--soft);font-size:.9rem;font-weight:600;letter-spacing:.04em;margin-bottom:18px}
+.hero h1{font-size:clamp(2.4rem,5.5vw,3.8rem);margin-bottom:22px}
+.hero p{color:var(--soft);font-size:1.1rem;max-width:46ch;margin-bottom:32px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:.95rem;padding:14px 26px;border-radius:40px;cursor:pointer;transition:all .2s;border:1.5px solid var(--ink)}
+.btn-fill{background:var(--ink);color:#fff}
+.btn-fill:hover{background:#000;transform:translateY(-2px)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;border-radius:20px;display:block;box-shadow:0 24px 50px rgba(0,0,0,.10)}
+
+/* stat row */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:0 0 90px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 26px}
+.stat .num{font-family:'DM Serif Display',serif;font-size:2rem;margin-bottom:6px}
+.stat .txt{color:var(--soft);font-size:.95rem}
+
+/* section title */
+.sec-head{text-align:center;max-width:60ch;margin:0 auto;padding:70px 0 50px}
+.sec-head .kicker{color:var(--soft);font-weight:600;font-size:.9rem;letter-spacing:.04em;margin-bottom:14px}
+.sec-head h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:16px}
+.sec-head p{color:var(--soft);font-size:1.05rem}
+
+/* two big cards (compétences) */
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding-bottom:90px}
+.bigcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:40px;cursor:pointer;transition:all .25s;display:flex;flex-direction:column}
+.bigcard:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(0,0,0,.09)}
+.bigcard .tagline{color:var(--soft);font-size:.85rem;font-weight:600;letter-spacing:.03em;margin-bottom:16px}
+.bigcard h3{font-size:1.7rem;margin-bottom:14px}
+.bigcard p{color:var(--soft);font-size:1rem;margin-bottom:26px;flex-grow:1}
+.bigcard .more{font-weight:600;color:var(--ink)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;padding:80px 0 90px}
+.about h2{font-size:2.4rem;margin-bottom:24px}
+.about p{color:var(--soft);margin-bottom:18px;font-size:1.05rem}
+.about .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px}
+.about .panel .row{padding:16px 0;border-bottom:1px solid var(--line)}
+.about .panel .row:last-child{border:none;padding-bottom:0}
+.about .panel .row:first-child{padding-top:0}
+.about .panel .r-lbl{font-size:.85rem;color:var(--soft);font-weight:600;margin-bottom:4px}
+.about .panel .r-val{font-size:1rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tool{background:var(--bg);border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:.85rem;color:var(--ink)}
+
+/* proof detail */
+.detail-head{padding:70px 0 40px}
+.back{display:inline-block;color:var(--soft);text-decoration:none;font-weight:600;font-size:.9rem;margin-bottom:26px;cursor:pointer}
+.back:hover{color:var(--ink)}
+.detail-head .tagline{color:var(--soft);font-weight:600;font-size:.9rem;margin-bottom:12px}
+.detail-head h2{font-size:clamp(2rem,4vw,2.8rem)}
+.detail-head .sub{color:var(--soft);margin-top:12px;font-size:1.05rem}
+
+.proof{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:40px;margin-bottom:28px}
+.proof .ribbon{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:6px}
+.proof .pn{color:var(--soft);font-size:.85rem;font-weight:600;letter-spacing:.05em}
+.proof .where{color:var(--soft);font-size:.9rem;font-weight:600}
+.proof h3{font-size:1.55rem;margin-bottom:26px}
+.proof .blk{margin-bottom:24px}
+.proof .blk h4{font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:8px}
+.proof .blk p{color:var(--soft);font-size:1.02rem}
+.capable{background:var(--bg);border-radius:14px;padding:24px 26px;margin-bottom:24px}
+.capable h4{font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.capable p{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--ink);line-height:1.45}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-top:24px;border-top:1px solid var(--line)}
+.foot .res{color:var(--soft);font-size:.95rem;max-width:60%}
+.foot .res b{color:var(--ink);font-weight:600}
+.pdf{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;padding:12px 22px;border-radius:40px;transition:all .2s}
+.pdf:hover{background:#000;transform:translateY(-2px)}
+
+footer{border-top:1px solid var(--line);margin-top:40px}
+.foot-in{max-width:var(--maxw);margin:0 auto;padding:30px 24px;text-align:center;color:var(--soft);font-size:.9rem}
+
+@media(max-width:820px){
+  .hero,.cards2,.about,.stats{grid-template-columns:1fr}
+  .hero{padding:50px 0 40px}
+  .hero-photo{max-width:340px;margin:0 auto}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:16px 24px;gap:4px;border-bottom:1px solid var(--line)}
+  .menu.show{display:flex}
+  .menu a{padding:12px 0}
+  .burger{display:flex}
+  .foot .res{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo" onclick="go('home')">Jeferson Martins Franca</div>
+    <div class="menu" id="menu">
+      <a data-p="home" onclick="go('home')">Accueil</a>
+      <a data-p="about" onclick="go('about')">Mon parcours</a>
+      <a data-p="comp" onclick="go('comp')">Mes compétences</a>
+    </div>
+    <div class="burger" onclick="document.getElementById('menu').classList.toggle('show')">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="page on" id="home">
+  <div class="hero">
+    <div>
+      <div class="kicker">BUT GACO 2 - Parcours MDFS - IUT de Chambéry</div>
+      <h1>Mon portfolio de compétences</h1>
+      <p>Je suis étudiant en gestion et j'apprends mieux sur le terrain. Sur ce site, je montre concrètement deux choses que je sais faire, avec à chaque fois de vrais documents que j'ai réalisés.</p>
+      <div class="hero-btns">
+        <a class="btn btn-fill" onclick="go('comp')">Voir mes compétences</a>
+        <a class="btn btn-line" onclick="go('about')">Mon parcours</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="assets/portrait.jpg" alt="Photo de Jeferson Martins Franca">
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num">2</div><div class="txt">compétences présentées</div></div>
+    <div class="stat"><div class="num">4</div><div class="txt">documents réels à l'appui</div></div>
+    <div class="stat"><div class="num">3</div><div class="txt">expériences concrètes</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="about">
+  <div class="about">
+    <div>
+      <div class="kicker" style="color:var(--soft);font-weight:600;margin-bottom:14px">Mon parcours</div>
+      <h2>Apprendre en faisant</h2>
+      <p>Je m'appelle Jeferson et je suis en deuxième année de BUT Gestion Administrative et Commerciale des Organisations, parcours fonctions support, à l'IUT de Chambéry.</p>
+      <p>J'ai voulu mettre en pratique ce que j'apprends le plus tôt possible. Aujourd'hui je suis en alternance commerciale chez L'Appart Fitness, j'ai monté ma propre micro-entreprise de marketing digital avec de vrais clients, et j'ai aussi travaillé sur un projet de création d'entreprise jusqu'au budget complet.</p>
+      <p>Ce portfolio réunit quatre preuves de deux savoir-faire : chiffrer un projet et faire un diagnostic. À chaque fois, il y a un document que j'ai vraiment produit, pas juste des mots.</p>
+    </div>
+    <div class="panel">
+      <div class="row"><div class="r-lbl">Formation</div><div class="r-val">BUT GACO 2, parcours MDFS, IUT de Chambéry (2025/2026)</div></div>
+      <div class="row"><div class="r-lbl">En alternance</div><div class="r-val">Gestion commerciale chez L'Appart Fitness à Cessy</div></div>
+      <div class="row"><div class="r-lbl">À côté</div><div class="r-val">Ma micro-entreprise de marketing digital, et le projet ArtisanFlow</div></div>
+      <div class="row"><div class="r-lbl">Outils que j'utilise</div>
+        <div class="toolbar">
+          <span class="tool">Excel</span><span class="tool">CRM Accolade Pro</span><span class="tool">Resamania</span>
+          <span class="tool">Meta Ads</span><span class="tool">Canva</span><span class="tool">PowerPoint</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMP OVERVIEW -->
+<section class="page" id="comp">
+  <div class="sec-head">
+    <div class="kicker">Mes compétences</div>
+    <h2>Deux savoir-faire, quatre preuves</h2>
+    <p>Pour chaque compétence, je raconte la situation, ce que j'ai fait, les outils utilisés et le résultat. Et surtout, je joins le document qui le prouve.</p>
+  </div>
+  <div class="cards2">
+    <div class="bigcard" onclick="go('c1')">
+      <div class="tagline">Tronc commun - AC21.03</div>
+      <h3>Chiffrer un projet</h3>
+      <p>Estimer les coûts, monter un budget qui tient la route, et savoir l'expliquer. Deux exemples : une association étudiante et un projet de création d'entreprise.</p>
+      <span class="more">Voir les 2 preuves</span>
+    </div>
+    <div class="bigcard" onclick="go('c2')">
+      <div class="tagline">Parcours MDFS - AC35.02</div>
+      <h3>Faire un diagnostic</h3>
+      <p>Regarder une situation de près (un marché, un client, une entreprise) pour comprendre ce qui marche et ce qu'on peut améliorer. Deux exemples : un client de mon agence et mon alternance.</p>
+      <span class="more">Voir les 2 preuves</span>
+    </div>
+  </div>
+</section>
+
+<!-- C1 -->
+<section class="page" id="c1">
+  <div class="detail-head">
+    <a class="back" onclick="go('comp')">Retour aux compétences</a>
+    <div class="tagline">Tronc commun - AC21.03</div>
+    <h2>Chiffrer un projet</h2>
+    <p class="sub">Savoir estimer les coûts d'un projet et construire un budget clair.</p>
+  </div>
+
+  <div class="proof">
+    <div class="ribbon"><span class="pn">PREUVE 1</span><span class="where">Projet d'association à l'IUT Lyon 3</span></div>
+    <h3>Le budget d'une association étudiante</h3>
+    <div class="blk"><h4>La situation</h4>
+      <p>En première année, on devait créer une association de toutes pièces dans le cadre d'un projet (notre association s'appelait I AM, sur le thème du mobilier plus écologique). Dans le groupe, je me suis occupé de toute la partie argent.</p></div>
+    <div class="blk"><h4>Ce que j'ai fait</h4>
+      <p>J'ai listé toutes les dépenses qu'on aurait (pub, supports, frais de fonctionnement), cherché des prix réalistes, puis monté une trésorerie prévisionnelle pour comparer ce qui rentre et ce qui sort. J'ai aussi aidé sur l'enquête de terrain et le choix du projet pour que les chiffres de recettes tiennent debout.</p></div>
+    <div class="blk"><h4>Les outils</h4>
+      <div class="toolbar"><span class="tool">Excel</span><span class="tool">Google Forms</span><span class="tool">Canva</span></div></div>
+    <div class="capable"><h4>Ce que je sais faire</h4>
+      <p>Je sais chiffrer le lancement d'un projet et présenter un budget simple à comprendre. Ici on arrivait à 5 500 euros de recettes pour 3 100 euros de dépenses, soit 2 400 euros de bénéfice prévu.</p></div>
+    <div class="foot">
+      <div class="res">Résultat : <b>budget validé par les profs</b> et intégré au rendu final du groupe.</div>
+      <a class="pdf" href="assets/proofs/SAE_IAM_Lyon3.pdf" target="_blank" rel="noopener">Voir le document</a>
+    </div>
+  </div>
+
+  <div class="proof">
+    <div class="ribbon"><span class="pn">PREUVE 2</span><span class="where">ArtisanFlow, projet de création d'entreprise</span></div>
+    <h3>Le budget complet d'une vraie idée d'entreprise</h3>
+    <div class="blk"><h4>La situation</h4>
+      <p>Avec un associé, on a lancé ArtisanFlow, une plateforme qui met en relation des particuliers et des artisans du bâtiment. Pour avancer (statut étudiant-entrepreneur, partenaires), il fallait chiffrer le projet en entier.</p></div>
+    <div class="blk"><h4>Ce que j'ai fait</h4>
+      <p>Je suis parti d'un vrai devis de développement (25 000 francs suisses). À partir de là, j'ai monté le plan de financement poste par poste, un compte de résultat sur trois ans avec nos deux offres d'abonnement, un bilan prévisionnel, et j'ai calculé à partir de combien de clients on devient rentable (environ 310 abonnés). J'ai noté chaque hypothèse et chaque source.</p></div>
+    <div class="blk"><h4>Les outils</h4>
+      <div class="toolbar"><span class="tool">Excel</span><span class="tool">Plan de financement</span><span class="tool">Compte de résultat</span><span class="tool">Seuil de rentabilité</span></div></div>
+    <div class="capable"><h4>Ce que je sais faire</h4>
+      <p>Je sais construire le budget complet d'un vrai projet, sur plusieurs années, en partant de devis réels et en expliquant chaque chiffre.</p></div>
+    <div class="foot">
+      <div class="res">Résultat : <b>dossier financier validé</b> et seuil de rentabilité calculé.</div>
+      <a class="pdf" href="assets/proofs/ArtisanFlow_Plan_Financier.pdf" target="_blank" rel="noopener">Voir le document</a>
+    </div>
+  </div>
+</section>
+
+<!-- C2 -->
+<section class="page" id="c2">
+  <div class="detail-head">
+    <a class="back" onclick="go('comp')">Retour aux compétences</a>
+    <div class="tagline">Parcours MDFS - AC35.02</div>
+    <h2>Faire un diagnostic</h2>
+    <p class="sub">Analyser une situation pour en tirer des recommandations utiles.</p>
+  </div>
+
+  <div class="proof">
+    <div class="ribbon"><span class="pn">PREUVE 3</span><span class="where">Ma micro-entreprise de marketing</span></div>
+    <h3>Le diagnostic d'un vrai client</h3>
+    <div class="blk"><h4>La situation</h4>
+      <p>J'ai créé ma micro-entreprise de marketing digital. Avant de proposer quoi que ce soit à un client, je commence toujours par regarder où il en est en ligne. Ici, c'était un client à Genève.</p></div>
+    <div class="blk"><h4>Ce que j'ai fait</h4>
+      <p>J'ai passé en revue son site, son Instagram et sa visibilité sur Google. J'ai repéré ce qui n'allait pas et classé les améliorations par ordre de priorité. Ensuite j'ai transformé tout ça en une offre claire et chiffrée (refonte du site, optimisation Instagram, visuels, bouton WhatsApp, petite campagne de pub locale).</p></div>
+    <div class="blk"><h4>Les outils</h4>
+      <div class="toolbar"><span class="tool">Audit réseaux sociaux</span><span class="tool">Meta Ads</span><span class="tool">SEO local</span><span class="tool">Canva</span></div></div>
+    <div class="capable"><h4>Ce que je sais faire</h4>
+      <p>Je sais regarder la présence en ligne d'une entreprise, trouver ses points faibles, et en faire une proposition concrète et chiffrée pour un vrai client.</p></div>
+    <div class="foot">
+      <div class="res">Résultat : <b>devis envoyé au client</b> pour 490 francs suisses.</div>
+      <a class="pdf" href="assets/proofs/DEVIS_Adversecp_Spinella_490CHF.pdf" target="_blank" rel="noopener">Voir le document</a>
+    </div>
+  </div>
+
+  <div class="proof">
+    <div class="ribbon"><span class="pn">PREUVE 4</span><span class="where">Mon alternance chez L'Appart Fitness</span></div>
+    <h3>Le diagnostic de mon entreprise et de son marché</h3>
+    <div class="blk"><h4>La situation</h4>
+      <p>Je suis en alternance chez L'Appart Fitness à Cessy, une salle de sport haut de gamme du Pays de Gex. Pour ma soutenance, j'ai préparé un diagnostic complet de la salle et de son marché.</p></div>
+    <div class="blk"><h4>Ce que j'ai fait</h4>
+      <p>J'ai analysé le marché et le type de clients (beaucoup de frontaliers avec un bon pouvoir d'achat), regardé l'offre de la salle et ses tarifs, puis décrit comment on suit un client du premier contact jusqu'à l'abonnement, avec nos outils. Je me suis appuyé sur ce que je vis tous les jours au travail et sur les vrais chiffres de la salle.</p></div>
+    <div class="blk"><h4>Les outils</h4>
+      <div class="toolbar"><span class="tool">CRM Accolade Pro</span><span class="tool">Resamania</span><span class="tool">Suivi des chiffres</span><span class="tool">Analyse de marché</span></div></div>
+    <div class="capable"><h4>Ce que je sais faire</h4>
+      <p>Je sais faire le diagnostic d'une entreprise et de son marché en m'appuyant sur les vrais outils et les vrais chiffres de la boîte.</p></div>
+    <div class="foot">
+      <div class="res">Résultat : <b>diagnostic présenté en soutenance</b>, dans une salle qui a vendu 144 abonnements en mars 2026.</div>
+      <a class="pdf" href="assets/proofs/LAppart_Fitness_Cessy.pdf" target="_blank" rel="noopener">Voir le document</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-in">Jeferson Martins Franca - Portfolio BUT GACO 2 - IUT de Chambéry</div>
+</footer>
+
+<script>
+function go(p){
+  document.querySelectorAll('.page').forEach(s=>s.classList.remove('on'));
+  var el=document.getElementById(p);
+  if(el)el.classList.add('on');
+  document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+  document.getElementById('menu').classList.remove('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+go('home');
+</script>
+</body>
+</html>
